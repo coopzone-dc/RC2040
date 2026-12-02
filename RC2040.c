@@ -176,6 +176,10 @@ static int charoutUSB=0;
 #define SD_PIN_SCK  18
 #define SD_PIN_MOSI 19
 
+//All files used from the SD card live in this directory (in the root of the card).
+//Every file name and sub directory used by the emulator is relative to it.
+#define SD_BASE_DIR "/rc2040"
+
 int PIOA=0;
 //bits 0-3 moved from GPIO16-19 to GPIO2-5 as 16-19 are now used by the SD card
 uint8_t PIOAp[]={2,3,4,5,20,21,26,27};
@@ -2141,6 +2145,17 @@ void main(void)
         }
 	printf("SD INIT OK  \n\r");
         uart_puts(UART_ID, "SD INIT OK \n\r");
+
+        // Change into the base directory, all following paths are relative to it
+        fr = f_chdir(SD_BASE_DIR);
+        if (FR_OK != fr){
+            sleep_ms(3000); // wait for USB
+            gpio_put(LEDPIN, 1); // SET LED PIN ON as a subtle hint.
+            printf("SD DIR %s NOT FOUND (%d)  \n\r", SD_BASE_DIR, (int)fr);
+            uart_puts(UART_ID, "SD DIR NOT FOUND\n\r");
+            sleep_ms(1000);
+            while(1); //halt
+        }
 
 // inifile parse
 	dictionary * ini ;

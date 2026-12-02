@@ -2,7 +2,8 @@
 
 Format your SD with a FAT32 file system
 
-Copy the .ini, .bin, .id and (unzipped) .img files from this directory onto the SD Card.
+unzip any zipped files first, then Copy ths folder into a folder on the sd-card called rc2040, so the files end up in `/rc2040` on the card.
+The firmware looks for the .ini, .bin, .id, diskdefs and (unzipped) .img files in that directory only, and any sub directories named in the .ini are relative to it.
 
 Thats it...
 
