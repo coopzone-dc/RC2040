@@ -1,28 +1,6 @@
 # RC2040
-<<<<<<< HEAD
-This is an optimised version of the original project by ExtremeElectronics, see https://github.com/ExtremeElectronics/RC2040 for the original.
 
-The optimisation was done my me and an AI! Changes that have been made are:
-
-# RC2040: speed optimisation notes
-
-## Changes in `libz80`
-
-- **RAM placement:** the main-opcode handlers, the helper functions and the execute loop now run from RAM instead of flash.
-- **Opcode table:** the main opcode table is now in RAM too (4 KB).
-- **Compiler flag:** `libz80` is compiled with `-Os` to keep the RAM footprint small.
-
-## Changes in `RC2040.c`
-
-- **Trace hook:** `z80_trace` was being called for every Z80 instruction even with tracing off. It is now only hooked in while `TRACE_CPU` is enabled, and the main loop refreshes that each pass.
-- **Memory callbacks:** the five memory read/write callbacks (`mem_read0`, `mem_write0`, `do_mem_read`, `mem_read`, `mem_write`) now run from RAM.
-
-## SD-CARD changes
-
-The GPIO pins used for the SD-CARD have changed in this version, it now uses the same as the RunCPM project so the same setup can run any of the RunCPM, RC2040 or my version of RC2040-ROMWBW all without changing the SD-CARD connections.
-
-Note: This change will prevent it running on the original board from extreme electronics without changing the config for the SD-CARD gpio pins. The pins are defined near the top of RC2040.c Also see GIPO setting.md
-=======
+This is one of four projects for the pico, RunCPM, Apple1 and RC2040-ROMWBW are the others, sof far. They all use the same PCB so you can switch between them by just uploading the .uf2 file for the one you want.
 
 ## Z80 CP/M 80 emulation of RC2014 using the RP2040 (PI PICO) or RP2350 (PI PICO2) processor.
 ## and emulation of a handfull of hardware peripherals. 
@@ -40,6 +18,10 @@ A PCB and a full kit of parts is available here https://extkits.co.uk/product/rc
 ## Documentation
 
 A lot more detail is available at https://www.extremeelectronics.co.uk/the-rc2040/
+
+- [User guide](docs/USER-GUIDE.md) - SD card layout, `rc2040.ini` options, switches and buttons, port map, sound, NeoPixels, file transfer and troubleshooting
+- [Building](docs/BUILDING.md) - build options for the Pico and Pico 2
+- [GPIO settings](GPIO%20settings.md) - where each GPIO pin is defined
 
 ### Compiling
 
@@ -59,12 +41,14 @@ there is also a script .makeboth that will cmake/make for both RC2040 and RC2350
 
 For more details look at [Compiling.md](Compiling.md)
 
-##Binary Files
-there are two UF2 files one for a Pico (RC2040.uf2) and one for the Pico2 (RC2040P2.uf2)
+## Binary Files
+Build one UF2 file for a Pico and one for a Pico 2 as described in [docs/BUILDING.md](docs/BUILDING.md). `RC2040.uf2` is the Pico build and `RC2040P2.uf2` is the name used for the Pico 2 build.
+
+**Note:** this version uses GPIO16 to GPIO19 for the SD card and reads all its files from the `/rc2040` directory on the card. UF2 files built from earlier versions use different SD pins and the root of the card, so they are not compatible with this SD card layout.
 
 ## SD card connection to the Pico
 
-Details are in the Circuit diagram folder. Switches and buttons are not required. Just an SD card that can be easily attached using an old SD adapter. (diagram for this in the Circuit diagram folder)
+Details are in the Circuit diagram folder. **Note:** the SD card diagram there shows the original wiring (GPIO2 to GPIO5). This version uses SPI0 on GPIO16 (MISO), GPIO17 (CS), GPIO18 (SCK) and GPIO19 (MOSI), and the 8-bit port bits 0 to 3 have moved to GPIO2 to GPIO5. See [GPIO settings](GPIO%20settings.md). Switches and buttons are not required. Just an SD card that can be easily attached using an old SD adapter. (diagram for this in the Circuit diagram folder)
 
 ## Serial connection details
 
@@ -157,4 +141,3 @@ FFS does not work on R2 release (R1 and R2.01 OK)
 Now looking at documenting it and adding "useful" stuff to the build
 
 Huge thanks goes to EtchedPixels, Grant Searle, Mitch Lalovic and Spencer Owen(Rc2014) for collating, modifying and allowing us to play with their software. and https://github.com/guidol70 for help with the img/cf file formats and diskdefs
->>>>>>> 0110a47 (updates)
