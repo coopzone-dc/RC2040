@@ -10,15 +10,6 @@ I have ripped out much of EtchedPixels's great work, to which I'm truly sorry, b
 
 ## #Warning SPO/Beep port moved to 0x28(40)/0x29(41) to avoid clash with paging register# 
 
-## PCB
-A PCB and a full kit of parts is available here https://extkits.co.uk/product/rc2040/ for this project from Extreme Kits http://www.extkits.co.uk 
-
-![20220514_162232](https://user-images.githubusercontent.com/102665314/168440015-87bc3225-e370-4dfc-a1a9-9be01d625213.jpg)
-
-## Documentation
-
-A lot more detail is available at https://www.extremeelectronics.co.uk/the-rc2040/
-
 - [User guide](docs/USER-GUIDE.md) - SD card layout, `rc2040.ini` options, switches and buttons, port map, sound, NeoPixels, file transfer and troubleshooting
 - [Building](docs/BUILDING.md) - build options for the Pico and Pico 2
 - [GPIO settings](GPIO%20settings.md) - where each GPIO pin is defined
