@@ -1,5 +1,7 @@
 # Detailed Compiling
 
+For the CMake options, the source switches and flashing instructions see [docs/BUILDING.md](docs/BUILDING.md).
+
 ## ADD USER PI
 
 adduser pi

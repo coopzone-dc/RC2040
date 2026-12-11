@@ -180,6 +180,14 @@ static int charoutUSB=0;
 //Every file name and sub directory used by the emulator is relative to it.
 #define SD_BASE_DIR "/rc2040"
 
+//SPI clock for the SD card once it is initialised, in MHz. Set with cmake -DSD_CLK_FAST=<MHz>.
+//The library default is 50MHz, which is above the 25MHz normally allowed in SPI mode and can
+//give SD read errors (FatFs error 1).
+#ifndef SD_CLK_FAST_MHZ
+#define SD_CLK_FAST_MHZ 25
+#endif
+#define SD_CLK_FAST (SD_CLK_FAST_MHZ * MHZ)
+
 int PIOA=0;
 //bits 0-3 moved from GPIO16-19 to GPIO2-5 as 16-19 are now used by the SD card
 uint8_t PIOAp[]={2,3,4,5,20,21,26,27};
@@ -2120,7 +2128,7 @@ void main(void)
         pico_fatfs_spi_config_t sdcfg = {
             spi0,                  // spi_inst
             CLK_SLOW_DEFAULT,      // clk_slow
-            CLK_FAST_DEFAULT,      // clk_fast
+            SD_CLK_FAST,           // clk_fast
             SD_PIN_MISO,           // pin_miso (SPI0 RX)
             SD_PIN_CS,             // pin_cs
             SD_PIN_SCK,            // pin_sck  (SPI0 SCK)

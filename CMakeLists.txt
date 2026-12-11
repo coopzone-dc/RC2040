@@ -74,3 +74,11 @@ string(APPEND CMAKE_EXE_LINKER_FLAGS "-Wl,--print-memory-usage")
 # bootloader on double reset.
   add_compile_definitions(PICO_STDIO_USB_ENABLE_RESET_VIA_VENDOR_INTERFACE=0)
 
+# SD card SPI clock in MHz, used after the card is initialised.
+# Default 25MHz (the normal SPI mode limit). Override with e.g. cmake -DSD_CLK_FAST=12 ..
+  set(SD_CLK_FAST 25 CACHE STRING "SD card SPI clock in MHz after initialisation")
+  if(NOT SD_CLK_FAST MATCHES "^[0-9]+$")
+    message(FATAL_ERROR "SD_CLK_FAST must be a whole number of MHz, got '${SD_CLK_FAST}'")
+  endif()
+  add_compile_definitions(SD_CLK_FAST_MHZ=${SD_CLK_FAST})
+

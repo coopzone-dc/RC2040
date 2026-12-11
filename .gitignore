@@ -1,3 +1,13 @@
-pico/
-pico2/
-*.img
+# build directories
+build/
+build*/
+cmake-build-*/
+pico*/
+
+# editor backups
+*~
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db
