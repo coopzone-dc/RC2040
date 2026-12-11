@@ -55,7 +55,7 @@ USB  115200 N81
 
 ### GPIO LED output latch
 
-Port `0x30` is a four-bit output latch for LEDs on GPIO2, GPIO3, GPIO4 and GPIO5. Write with `OUT (30H),A`; bits 0-3 drive the pins (1 = high, 0 = low). Reading port `0x30` returns the last latched value in its low four bits. These pins are also bits 0-3 of port `0x00`, so using port `0x00` can change their direction and physical output.
+Port `0x30` is a four-bit output latch for LEDs on GPIO2, GPIO3, GPIO4 and GPIO5. Write with `OUT (30H),A`; bits 0-3 drive the pins (1 = high, 0 = low). Reading port `0x30` returns the last latched value in its low four bits. These pins are also bits 0-3 of port `0x00`, so using port `0x00` can change their direction and physical output. See [`asm/ledcount.asm`](asm/ledcount.asm) for a counter demo.
 
 ### ROM images
 
