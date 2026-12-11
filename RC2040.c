@@ -192,6 +192,11 @@ int PIOA=0;
 //bits 0-3 moved from GPIO16-19 to GPIO2-5 as 16-19 are now used by the SD card
 uint8_t PIOAp[]={2,3,4,5,20,21,26,27};
 
+// Four-bit LED output latch. These GPIOs are also PIOA bits 0-3.
+#define LED_LATCH_PORT 0x30
+static const uint8_t LEDLatchPins[] = {2, 3, 4, 5};
+static uint8_t LEDLatchValue;
+
 
 //PICO GPIO
 // use regular LED (gpio 25 most likly)
@@ -1260,6 +1265,25 @@ static void PIOA_write(uint8_t val){
 
 }
 
+static void LEDLatch_init(void){
+  int bit;
+  LEDLatchValue = 0;
+  for (bit=0; bit<4; bit++){
+    gpio_init(LEDLatchPins[bit]);
+    gpio_set_dir(LEDLatchPins[bit], GPIO_OUT);
+    gpio_put(LEDLatchPins[bit], 0);
+  }
+}
+
+static void LEDLatch_write(uint8_t val){
+  int bit;
+  LEDLatchValue = val & 0x0F;
+  for (bit=0; bit<4; bit++){
+    gpio_set_dir(LEDLatchPins[bit], GPIO_OUT);
+    gpio_put(LEDLatchPins[bit], (LEDLatchValue >> bit) & 1);
+  }
+}
+
 
 static uint8_t io_read_2014(uint16_t addr)
 {
@@ -1283,6 +1307,7 @@ static uint8_t io_read_2014(uint16_t addr)
 		return my_ide_read(addr & 7);
 	if (addr >= 0xA0 && addr <= 0xA7 && have_16x50)
 		return uart_read(&uart[0], addr & 7);
+	else if (addr == LED_LATCH_PORT) return LEDLatchValue;
 	else if (addr == PIOA) return PIOA_read();	
 	else if (addr == SPO256Port)  return SPO256DataReady;
 	else if (addr == SPO256FreqPort) return SPO256FreqPortData; 
@@ -1318,6 +1343,7 @@ static void io_write_2014(uint16_t addr, uint8_t val, uint8_t known)
         /* The switchable/pageable ROM is not very well decoded */
         else if (switchrom && (addr & 0x7F) >= 0x38 && (addr & 0x7F) <= 0x3F)
                 toggle_rom();
+        else if (addr == LED_LATCH_PORT) LEDLatch_write(val);
         else if (addr==PIOA)PIOA_write(val);
         else if (addr==SPO256Port){SPO256DataOut=val;SPO256DataReady=1;}
         else if (addr==BeepPort){BeepDataOut=val;BeepDataReady=1;}
@@ -2281,6 +2307,7 @@ void main(void)
 
 //init PIO
         if(PIOA<256) PIOA_init();
+        LEDLatch_init();
 
 
 //chip detect

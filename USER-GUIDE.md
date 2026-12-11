@@ -121,7 +121,6 @@ Numbers can be decimal or hexadecimal (`0x4000`).
 | | |
 |---|---|
 | Settings | 115200 baud, 8 data bits, no parity, 1 stop bit |
-| Delay | 3 ms per character and 3 ms per line (1 ms and 3 ms when the clock is 250 MHz) |
 | UART pins | GPIO0 (TX) and GPIO1 (RX) |
 | USB | The Pico's USB serial (CDC) port |
 

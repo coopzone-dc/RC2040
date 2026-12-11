@@ -52,15 +52,19 @@ Details are in the Circuit diagram folder. **Note:** the SD card diagram there s
 
 ## Serial connection details
 
-UART 115200 N81 3ms/char delay - 3ms/line delay (1ms /3ms if overclocked at 250000)
+UART 115200 N81
 
-USB  115200 N81 3ms/char delay - 3ms/line delay (1ms /3ms if overclocked at 250000)
+USB  115200 N81
 
 ## 8 Bit output
 
 - port 0 mapped to 8 GPIO pins see circuit diagram
 - out(0,val) will make them outputs outputting val
 - in(0) will make them inputs (with pullups) returning the port state value
+
+### GPIO LED output latch
+
+Port `0x30` is a four-bit output latch for LEDs on GPIO2, GPIO3, GPIO4 and GPIO5. Write with `OUT (30H),A`; bits 0-3 drive the pins (1 = high, 0 = low). Reading port `0x30` returns the last latched value in its low four bits. These pins are also bits 0-3 of port `0x00`, so using port `0x00` can change their direction and physical output.
 
 ### ROM images
 
