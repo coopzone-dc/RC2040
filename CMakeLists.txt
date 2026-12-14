@@ -20,13 +20,14 @@ string(APPEND CMAKE_EXE_LINKER_FLAGS "-Wl,--print-memory-usage")
 
   pico_sdk_init()
 
-  add_subdirectory(pico_fatfs-main)
+  add_subdirectory(no-OS-FatFS-SD-SDIO-SPI-RPi-Pico/src)
 
   add_subdirectory(libz80)
   link_directories(libz80)
 
   add_executable(RC2040
 	RC2040.c 
+        sd_card_config.c
         ide.c 
         z80dis.c 
         acia.c
@@ -59,7 +60,7 @@ string(APPEND CMAKE_EXE_LINKER_FLAGS "-Wl,--print-memory-usage")
     hardware_irq
     hardware_flash
     hardware_spi
-    pico_fatfs	
+    no-OS-FatFS-SD-SDIO-SPI-RPi-Pico
     libz80
   )
 

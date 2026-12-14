@@ -75,7 +75,7 @@ cmake -DPICO_SDK_PATH=$HOME/pico-sdk -DPICO_PLATFORM=rp2350 -DCMAKE_BUILD_TYPE=R
 | Stdio | USB and UART both enabled |
 | `PICO_STDIO_USB_ENABLE_RESET_VIA_BAUD_RATE` | 1 (1200 baud reset to bootloader) |
 | `PICO_STDIO_USB_ENABLE_RESET_VIA_VENDOR_INTERFACE` | 0 |
-| Linked libraries | `pico_multicore`, `pico_stdlib`, `hardware_gpio`, `hardware_pwm`, `hardware_pio`, `hardware_dma`, `hardware_irq`, `hardware_flash`, `hardware_spi`, `pico_fatfs`, `libz80` |
+| Linked libraries | `pico_multicore`, `pico_stdlib`, `hardware_gpio`, `hardware_pwm`, `hardware_pio`, `hardware_dma`, `hardware_irq`, `hardware_flash`, `hardware_spi`, `no-OS-FatFS-SD-SDIO-SPI-RPi-Pico`, `libz80` |
 | Extra outputs | `.uf2`, `.bin`, `.hex`, map and disassembly (`pico_add_extra_outputs`) |
 
 ### Sub-projects
@@ -83,7 +83,7 @@ cmake -DPICO_SDK_PATH=$HOME/pico-sdk -DPICO_PLATFORM=rp2350 -DCMAKE_BUILD_TYPE=R
 | Directory | Library | Notes |
 |---|---|---|
 | `libz80` | Z80 core | Compiled with `-Os`. Its hot code is placed in RAM (see below). |
-| `pico_fatfs-main` | FatFS plus SD card driver (`tf_card`) | FatFS settings are in `pico_fatfs-main/fatfs/conf/ffconf.h`. Relative paths (`FF_FS_RPATH`) are enabled, which the SD directory feature relies on. |
+| `no-OS-FatFS-SD-SDIO-SPI-RPi-Pico` | FatFs plus SD card SPI/SDIO driver, pinned as a Git submodule | FatFs settings are in `no-OS-FatFS-SD-SDIO-SPI-RPi-Pico/src/include/ffconf.h`. Relative paths (`FF_FS_RPATH`) are enabled, which the SD directory feature relies on. Initialize submodules when cloning (`git submodule update --init --recursive`). |
 
 ## 5. Source-level switches (edited in `RC2040.c`)
 

@@ -7,17 +7,17 @@ The RC2040 was never intended to be board agnostic, but people have asked so....
 Yes this should all be in one place....
 
 ## SD Card
-The SD card uses the pico_fatfs library on SPI0. The pins are defined near the top of RC2040.c
+The SD card uses the no-OS-FatFS-SD-SDIO-SPI-RPi-Pico library on SPI0. Its pins and SPI speed are defined in `sd_card_config.c`:
 
-#define SD_PIN_MISO 16
-#define SD_PIN_CS   17
-#define SD_PIN_SCK  18
-#define SD_PIN_MOSI 19
+| Signal | GPIO |
+|---|---:|
+| MISO | 16 |
+| CS | 17 |
+| SCK | 18 |
+| MOSI | 19 |
 
-and are passed to pico_fatfs_set_config() just before f_mount().
-MISO, SCK and MOSI must be valid pins for the SPI module used (spi0 here),
-CS can be any GPIO. If the pins are not valid for the SPI module the library
-silently falls back to PIO SPI.
+MISO, SCK and MOSI must be valid pins for the SPI module used (spi0 here);
+CS can be any GPIO. `SD_CLK_FAST` sets the post-initialization SPI clock in MHz.
 
 ## Sound
 The speaker pins, have two defines near the top of RC2040.c 
