@@ -1,0 +1,5 @@
+/home/derek/staging/RC2040/Build2040/pioasm-install/pioasm/pioasm
+/home/derek/staging/RC2040/Build2040/pioasm-install/pioasm/pioasmTargets.cmake
+/home/derek/staging/RC2040/Build2040/pioasm-install/pioasm/pioasmTargets-release.cmake
+/home/derek/staging/RC2040/Build2040/pioasm-install/pioasm/pioasmConfig.cmake
+/home/derek/staging/RC2040/Build2040/pioasm-install/pioasm/pioasmConfigVersion.cmake

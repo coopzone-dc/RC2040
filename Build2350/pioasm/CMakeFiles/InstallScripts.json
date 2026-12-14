@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/derek/staging/RC2040/Build2350/pioasm/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
