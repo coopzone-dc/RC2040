@@ -28,7 +28,9 @@ Clone this RC2040 git into a subdirectory under the pico one then,
   cmake ..
   make
  ```
-there is also a script .makeboth that will cmake/make for both RC2040 and RC2350
+To use the legacy SD driver for older cards under 2 GB, configure with `cmake -DUSE_LEGACY_SD_LIBRARY=ON ..`; the default selects the current driver. See [BUILDING.md](BUILDING.md#4-cmake-options) for all CMake options.
+
+There is also a script `.makeboth` that will cmake/make for both RC2040 and RC2350
 
 For more details look at [Compiling.md](Compiling.md)
 

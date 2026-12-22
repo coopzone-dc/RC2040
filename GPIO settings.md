@@ -7,7 +7,7 @@ The RC2040 was never intended to be board agnostic, but people have asked so....
 Yes this should all be in one place....
 
 ## SD Card
-The SD card uses the no-OS-FatFS-SD-SDIO-SPI-RPi-Pico library on SPI0. Its pins and SPI speed are defined in `sd_card_config.c`:
+The SD card uses SPI0 on GPIO16–19 with either the current no-OS-FatFS library or the bundled legacy `pico_fatfs-main` library. Select the driver at CMake configure time with `-DUSE_LEGACY_SD_LIBRARY=ON`; the default (`OFF`) selects the current library. Both drivers use the pins below. The current library pin configuration is in `sd_card_config.c`, and the legacy configuration is in `pico_fatfs-main/tf_card.c`:
 
 | Signal | GPIO |
 |---|---:|
@@ -17,7 +17,7 @@ The SD card uses the no-OS-FatFS-SD-SDIO-SPI-RPi-Pico library on SPI0. Its pins 
 | MOSI | 19 |
 
 MISO, SCK and MOSI must be valid pins for the SPI module used (spi0 here);
-CS can be any GPIO. `SD_CLK_FAST` sets the post-initialization SPI clock in MHz.
+CS can be any GPIO. `SD_CLK_FAST` sets the post-initialization SPI clock in MHz for either driver. See [BUILDING.md](BUILDING.md#4-cmake-options) for the CMake option and build example.
 
 ## Sound
 The speaker pins, have two defines near the top of RC2040.c 
