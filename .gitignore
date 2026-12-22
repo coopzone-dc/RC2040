@@ -1,10 +1,5 @@
 # build directories
-build/
-build*/
-cmake-build-*/
-pico*/
-!pico_fatfs-main/
-!pico_fatfs-main/**
+uf2/RC2040*/
 # editor backups
 *~
 *.swp
