@@ -46,7 +46,9 @@ Use a fresh build directory when you change `PICO_PLATFORM`, because CMake remem
 - USB and UART stdio are both enabled.
 - `PICO_STDIO_USB_ENABLE_RESET_VIA_BAUD_RATE=1` is set, so a 1200 baud connection resets the board into the bootloader.
 - `PICO_STDIO_USB_ENABLE_RESET_VIA_VENDOR_INTERFACE=0` is set.
-- Libraries linked: `pico_multicore`, `pico_stdlib`, `hardware_gpio`, `hardware_pwm`, `hardware_pio`, `hardware_dma`, `hardware_irq`, `hardware_flash`, `hardware_spi`, `no-OS-FatFS-SD-SDIO-SPI-RPi-Pico` and `libz80`.
+- Libraries linked: `pico_multicore`, `pico_stdlib`, `hardware_gpio`, `hardware_pwm`, `hardware_pio`, `hardware_dma`, `hardware_irq`, `hardware_flash`, `hardware_spi`, the selected SD library (`no-OS-FatFS-SD-SDIO-SPI-RPi-Pico` or `pico_fatfs`) and `libz80`.
+
+Build with `-DUSE_LEGACY_SD_LIBRARY=ON` to select the bundled legacy `pico_fatfs-main` driver for older cards under 2 GB. The default is the current submodule library.
 
 ## Source switches
 

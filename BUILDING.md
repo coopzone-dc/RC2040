@@ -58,12 +58,19 @@ Because the firmware sets `PICO_STDIO_USB_ENABLE_RESET_VIA_BAUD_RATE=1`, opening
 | `-DPICO_SDK_PATH` | path | Alternative to the `PICO_SDK_PATH` environment variable. |
 | `-DPICO_SDK_FETCH_FROM_GIT=ON` | on/off | Downloads the SDK during configuration if no path is set. `PICO_SDK_FETCH_FROM_GIT_PATH` chooses where it is put. |
 | `-DPICO_BOARD` | e.g. `pico`, `pico2` | Optional. The default board is `pico`. |
+| `-DUSE_LEGACY_SD_LIBRARY=ON` | on/off, default `OFF` | Select the bundled legacy `pico_fatfs-main` driver for older SD cards under 2 GB. Omit or set `OFF` to use the current submodule driver. |
 | `-DSD_CLK_FAST` | whole number of MHz, default `25` | SPI clock for the SD card after initialisation. The library default is 50 MHz, which is above the normal SPI limit. Lower it (for example `-DSD_CLK_FAST=12`) if you see SD read errors. |
 
 Example with everything explicit:
 
 ```shell
 cmake -DPICO_SDK_PATH=$HOME/pico-sdk -DPICO_PLATFORM=rp2350 -DCMAKE_BUILD_TYPE=Release ..
+```
+
+To select the legacy driver, use a separate build directory or reconfigure with:
+
+```shell
+cmake -DUSE_LEGACY_SD_LIBRARY=ON ..
 ```
 
 ### Fixed in `CMakeLists.txt`
@@ -75,7 +82,7 @@ cmake -DPICO_SDK_PATH=$HOME/pico-sdk -DPICO_PLATFORM=rp2350 -DCMAKE_BUILD_TYPE=R
 | Stdio | USB and UART both enabled |
 | `PICO_STDIO_USB_ENABLE_RESET_VIA_BAUD_RATE` | 1 (1200 baud reset to bootloader) |
 | `PICO_STDIO_USB_ENABLE_RESET_VIA_VENDOR_INTERFACE` | 0 |
-| Linked libraries | `pico_multicore`, `pico_stdlib`, `hardware_gpio`, `hardware_pwm`, `hardware_pio`, `hardware_dma`, `hardware_irq`, `hardware_flash`, `hardware_spi`, `no-OS-FatFS-SD-SDIO-SPI-RPi-Pico`, `libz80` |
+| Linked libraries | `pico_multicore`, `pico_stdlib`, `hardware_gpio`, `hardware_pwm`, `hardware_pio`, `hardware_dma`, `hardware_irq`, `hardware_flash`, `hardware_spi`, selected SD library (`no-OS-FatFS-SD-SDIO-SPI-RPi-Pico` or `pico_fatfs`), `libz80` |
 | Extra outputs | `.uf2`, `.bin`, `.hex`, map and disassembly (`pico_add_extra_outputs`) |
 
 ### Sub-projects
@@ -83,7 +90,8 @@ cmake -DPICO_SDK_PATH=$HOME/pico-sdk -DPICO_PLATFORM=rp2350 -DCMAKE_BUILD_TYPE=R
 | Directory | Library | Notes |
 |---|---|---|
 | `libz80` | Z80 core | Compiled with `-Os`. Its hot code is placed in RAM (see below). |
-| `no-OS-FatFS-SD-SDIO-SPI-RPi-Pico` | FatFs plus SD card SPI/SDIO driver, pinned as a Git submodule | FatFs settings are in `no-OS-FatFS-SD-SDIO-SPI-RPi-Pico/src/include/ffconf.h`. Relative paths (`FF_FS_RPATH`) are enabled, which the SD directory feature relies on. Initialize submodules when cloning (`git submodule update --init --recursive`). |
+| `no-OS-FatFS-SD-SDIO-SPI-RPi-Pico` | Current FatFs plus SD card SPI/SDIO driver, pinned as a Git submodule | Default driver. Initialize submodules when cloning (`git submodule update --init --recursive`). |
+| `pico_fatfs-main` | Legacy Pico FatFs SD SPI driver | Bundled source selected with `-DUSE_LEGACY_SD_LIBRARY=ON`; configured for RC2040 GPIO16–19. |
 
 ## 5. Source-level switches (edited in `RC2040.c`)
 

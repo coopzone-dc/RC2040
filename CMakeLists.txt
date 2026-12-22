@@ -20,14 +20,20 @@ string(APPEND CMAKE_EXE_LINKER_FLAGS "-Wl,--print-memory-usage")
 
   pico_sdk_init()
 
-  add_subdirectory(no-OS-FatFS-SD-SDIO-SPI-RPi-Pico/src)
+  option(USE_LEGACY_SD_LIBRARY "Use the legacy Pico FatFs SD library (for cards under 2GB)" OFF)
+  if(USE_LEGACY_SD_LIBRARY)
+    add_subdirectory(pico_fatfs-main)
+    set(SD_LIBRARY_TARGET pico_fatfs)
+  else()
+    add_subdirectory(no-OS-FatFS-SD-SDIO-SPI-RPi-Pico/src)
+    set(SD_LIBRARY_TARGET no-OS-FatFS-SD-SDIO-SPI-RPi-Pico)
+  endif()
 
   add_subdirectory(libz80)
   link_directories(libz80)
 
   add_executable(RC2040
 	RC2040.c 
-        sd_card_config.c
         ide.c 
         z80dis.c 
         acia.c
@@ -49,6 +55,10 @@ string(APPEND CMAKE_EXE_LINKER_FLAGS "-Wl,--print-memory-usage")
   # neopixel
   pico_generate_pio_header(RC2040  ${CMAKE_CURRENT_LIST_DIR}/ws2812.pio)
 
+  if(NOT USE_LEGACY_SD_LIBRARY)
+    target_sources(RC2040 PRIVATE sd_card_config.c)
+  endif()
+
   # Add the standard library and FatFS/SPI to the build
   target_link_libraries(RC2040 
     pico_multicore
@@ -60,7 +70,7 @@ string(APPEND CMAKE_EXE_LINKER_FLAGS "-Wl,--print-memory-usage")
     hardware_irq
     hardware_flash
     hardware_spi
-    no-OS-FatFS-SD-SDIO-SPI-RPi-Pico
+    ${SD_LIBRARY_TARGET}
     libz80
   )
 
@@ -82,4 +92,7 @@ string(APPEND CMAKE_EXE_LINKER_FLAGS "-Wl,--print-memory-usage")
     message(FATAL_ERROR "SD_CLK_FAST must be a whole number of MHz, got '${SD_CLK_FAST}'")
   endif()
   add_compile_definitions(SD_CLK_FAST_MHZ=${SD_CLK_FAST})
+  if(USE_LEGACY_SD_LIBRARY)
+    add_compile_definitions(SD_CLK_FAST=${SD_CLK_FAST}000000)
+  endif()
 

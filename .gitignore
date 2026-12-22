@@ -3,6 +3,8 @@ build/
 build*/
 cmake-build-*/
 pico*/
+!pico_fatfs-main/
+!pico_fatfs-main/**
 # editor backups
 *~
 *.swp
